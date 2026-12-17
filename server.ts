@@ -57,6 +57,30 @@ import {
 import type { OrderItem, OrderStage, Product, ProductEditEntry } from './src/types.ts';
 
 const app = express();
+
+// Allow requests from the deployed Firebase frontend
+app.use((req, res, next) => {
+  const allowedOrigin = 'https://kalasetu-0.web.app';
+
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader(
+    'Access-Control-Allow-Methods',
+    'GET, POST, PUT, PATCH, DELETE, OPTIONS'
+  );
+  res.setHeader(
+    'Access-Control-Allow-Headers',
+    'Content-Type, Authorization, X-Requested-With, X-CSRF-Token'
+  );
+  res.setHeader('Vary', 'Origin');
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '8mb' }));
 app.use(attachSessions);
