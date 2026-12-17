@@ -64,7 +64,14 @@ export function EmailPasswordAuthPanel({
           specialization,
         }),
       });
-      onSuccess(res.user, res.artisanProfile);
+      console.log('LOGIN RESPONSE:', res);
+console.log('LOGIN USER:', res?.user);
+
+if (!res?.user) {
+  throw new Error('Login response did not contain a user. Please check the server response.');
+}
+
+onSuccess(res.user, res.artisanProfile);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed.');
     } finally {
