@@ -68,10 +68,10 @@ app.use((req, res, next) => {
     'Access-Control-Allow-Methods',
     'GET, POST, PUT, PATCH, DELETE, OPTIONS'
   );
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'Content-Type, Authorization, X-Requested-With, X-CSRF-Token'
-  );
+ res.setHeader(
+  'Access-Control-Allow-Headers',
+  'Content-Type, Authorization, X-Requested-With, X-CSRF-Token, X-Idempotency-Key'
+);
   res.setHeader('Vary', 'Origin');
 
   if (req.method === 'OPTIONS') {
