@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public user identity and preferred display settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "preferredLang": { "type": "string", "enum": ["en", "kn", "hi"] },
+        "accountType": { "type": "string", "enum": ["customer", "artisan"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "preferredLang", "accountType", "createdAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "PII-isolated private contact details, saved addresses, and craft preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "savedAddresses": { "type": "array" },
+        "wishlistIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Curatorial Governance Console administrator marker.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Artisan": {
+      "title": "Artisan",
+      "description": "Independent master artisan studio profile.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studioName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 140 },
+        "state": { "type": "string", "maxLength": 80 },
+        "specialization": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "familyHeritage": { "type": "string", "maxLength": 1000 },
+        "experienceYears": { "type": "number" },
+        "monthlyCapacity": { "type": "number" },
+        "portraitUrl": { "type": "string", "maxLength": 1000 },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "studioName", "ownerName", "state", "specialization", "verified", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Artisan-published handmade heritage creation.",
+      "type": "object",
+      "properties": {
+        "accessionCode": { "type": "string", "maxLength": 40 },
+        "artisanId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "price": { "type": "number" },
+        "stock": { "type": "number" },
+        "prepDays": { "type": "number" },
+        "state": { "type": "string", "maxLength": 80 },
+        "region": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "description": { "type": "string", "maxLength": 3000 },
+        "story": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["accessionCode", "artisanId", "ownerUid", "title", "category", "price", "stock", "state", "status", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with 7-stage fulfillment tracking and after-sales state.",
+      "type": "object",
+      "properties": {
+        "customerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artisanOwnerUids": { "type": "array" },
+        "total": { "type": "number" },
+        "stage": { "type": "string", "maxLength": 60 },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "paymentStatus": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerUid", "total", "stage", "paymentMethod", "paymentStatus", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified collector impression on a craft creation.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "customerUid", "customerName", "rating", "comment", "createdAt"]
+    },
+    "RawMaterial": {
+      "title": "RawMaterial",
+      "description": "Raw craft material supply lot listed for workshops.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "supplierName": { "type": "string", "maxLength": 140 },
+        "originState": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "unitPrice": { "type": "number" },
+        "minBulkQty": { "type": "number" },
+        "availableStock": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "supplierName", "originState", "category", "title", "unitPrice", "minBulkQty", "availableStock", "createdAt"]
+    },
+    "MaterialRequest": {
+      "title": "MaterialRequest",
+      "description": "Bulk quote request submitted on a raw material lot.",
+      "type": "object",
+      "properties": {
+        "materialId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quantity": { "type": "number" },
+        "status": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["materialId", "requesterUid", "quantity", "status", "createdAt"]
+    },
+    "AccessRequest": {
+      "title": "AccessRequest",
+      "description": "Artisan curatorial verification request.",
+      "type": "object",
+      "properties": {
+        "artisanId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studioName": { "type": "string", "maxLength": 140 },
+        "reason": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["artisanId", "requesterUid", "studioName", "reason", "status", "createdAt"]
+    },
+    "BulkEnquiry": {
+      "title": "BulkEnquiry",
+      "description": "Bulk order / custom commission request between collector and artisan.",
+      "type": "object",
+      "properties": {
+        "customerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artisanOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artisanId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quantity": { "type": "number" },
+        "status": { "type": "string", "maxLength": 60 },
+        "paymentStatus": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerUid", "artisanOwnerUid", "artisanId", "quantity", "status", "paymentStatus", "createdAt"]
+    },
+    "NewsletterSub": {
+      "title": "NewsletterSub",
+      "description": "Collector chronicle newsletter subscription.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserPublic" }, "description": "Public user profiles" },
+    "/userPrivate/{userId}": { "schema": { "$ref": "#/entities/UserPrivate" }, "description": "Private PII & saved addresses" },
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin role records" },
+    "/artisans/{artisanId}": { "schema": { "$ref": "#/entities/Artisan" }, "description": "Artisan studio profiles" },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Live and archived artisan creations" },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Collector orders" },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Product reviews" },
+    "/rawMaterials/{materialId}": { "schema": { "$ref": "#/entities/RawMaterial" }, "description": "Raw material supply lots" },
+    "/materialRequests/{requestId}": { "schema": { "$ref": "#/entities/MaterialRequest" }, "description": "Material quote requests" },
+    "/accessRequests/{requestId}": { "schema": { "$ref": "#/entities/AccessRequest" }, "description": "Artisan verification requests" },
+    "/bulkEnquiries/{enquiryId}": { "schema": { "$ref": "#/entities/BulkEnquiry" }, "description": "Bulk & custom commissions" },
+    "/newsletter/{subId}": { "schema": { "$ref": "#/entities/NewsletterSub" }, "description": "Newsletter subscribers" }
+  }
+}

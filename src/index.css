@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F2E9;
+    color: #242421;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F7F2E9;
+    color: #242421;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #183C32;
+    color: #F7F2E9;
+  }
+}
+
+/* Custom 6px hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F2E9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(36, 36, 33, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(36, 36, 33, 0.32);
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.25rem;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.5rem;
+  padding-top: 0.15rem;
+  color: #5C2B20;
+  font-weight: 600;
+}
+
+@keyframes kalasetu-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kalasetu-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-kalasetu-marquee {
+  display: flex;
+  width: max-content;
+  animation: kalasetu-marquee 38s linear infinite;
+}
+
+.animate-kalasetu-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-kalasetu-float {
+  animation: kalasetu-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kalasetu-marquee,
+  .animate-kalasetu-float {
+    animation: none;
+  }
+}
+

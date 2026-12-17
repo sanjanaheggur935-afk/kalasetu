@@ -1,0 +1,6 @@
+{
+  "name": "KalaSetu",
+  "description": "Where Indian Heritage Finds Its Home — A luxury Indian handmade craft marketplace connecting independent master artisans directly with collectors.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
