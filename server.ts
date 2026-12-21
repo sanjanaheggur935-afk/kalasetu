@@ -58,12 +58,25 @@ import type { OrderItem, OrderStage, Product, ProductEditEntry } from './src/typ
 
 const app = express();
 
-// Allow requests from the deployed Firebase frontend
 app.use((req, res, next) => {
-  const allowedOrigin = 'https://kalasetu-1.web.app';
+  const requestOrigin = String(req.headers.origin || '');
+  const configuredOrigins = String(process.env.CORS_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  const allowedOrigins = new Set([
+    'https://kalasetu-1.web.app',
+    'https://kalasetu-five.vercel.app',
+    ...configuredOrigins,
+  ]);
+  if (process.env.APP_URL?.startsWith('http')) {
+    allowedOrigins.add(process.env.APP_URL.replace(/\/$/, ''));
+  }
 
-  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  if (requestOrigin && allowedOrigins.has(requestOrigin)) {
+    res.setHeader('Access-Control-Allow-Origin', requestOrigin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+  }
   res.setHeader(
     'Access-Control-Allow-Methods',
     'GET, POST, PUT, PATCH, DELETE, OPTIONS'

@@ -1,6 +1,6 @@
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.DEV ? '' : 'https://kalasetu-9h92.onrender.com');
+  (import.meta.env.DEV ? '' : '');
 export async function apiFetch<T>(url: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set('X-Requested-With', 'KalaSetu');
@@ -23,6 +23,11 @@ export async function apiFetch<T>(url: string, init: RequestInit = {}): Promise<
         signal: init.signal || controller.signal,
       });
     } catch (err) {
+      if (err instanceof TypeError) {
+        throw new Error(
+          'Could not reach the KalaSetu server. Please check your connection and try again.'
+        );
+      }
       if (err instanceof DOMException && err.name === 'AbortError') {
         throw new Error(
           isAiRoute

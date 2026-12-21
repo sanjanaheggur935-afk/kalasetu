@@ -63,7 +63,7 @@ export function createSessionCookie(res: Response, userId: string, role: 'custom
 
   const cookieName = role === 'customer' ? CUSTOMER_COOKIE : ARTISAN_COOKIE;
   const isHttps = Boolean(process.env.APP_URL && process.env.APP_URL.startsWith('https://'));
-  const sameSitePart = isHttps ? 'SameSite=None; Secure; Partitioned' : 'SameSite=Lax';
+  const sameSitePart = isHttps ? 'SameSite=None; Secure' : 'SameSite=Lax';
   res.append(
     'Set-Cookie',
     `${cookieName}=${encodeURIComponent(rawToken)}; Path=/; HttpOnly; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}; ${sameSitePart}`
@@ -78,7 +78,7 @@ export function clearSessionCookie(req: Request, res: Response, role: 'customer'
     db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha256(rawToken));
   }
   const isHttps = Boolean(process.env.APP_URL && process.env.APP_URL.startsWith('https://'));
-  const sameSitePart = isHttps ? 'SameSite=None; Secure; Partitioned' : 'SameSite=Lax';
+  const sameSitePart = isHttps ? 'SameSite=None; Secure' : 'SameSite=Lax';
   res.append('Set-Cookie', `${cookieName}=; Path=/; HttpOnly; Max-Age=0; ${sameSitePart}`);
 }
 

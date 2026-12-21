@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://kalasetu-9h92.onrender.com/api/$1"
+    }
+  ]
+}
