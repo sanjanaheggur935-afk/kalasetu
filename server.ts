@@ -60,7 +60,7 @@ const app = express();
 
 // Allow requests from the deployed Firebase frontend
 app.use((req, res, next) => {
-  const allowedOrigin = 'https://kalasetu-0.web.app';
+  const allowedOrigin = 'https://kalasetu-1.web.app';
 
   res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
   res.setHeader('Access-Control-Allow-Credentials', 'true');

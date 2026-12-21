@@ -1,3 +1,6 @@
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? '' : 'https://kalasetu-9h92.onrender.com');
 export async function apiFetch<T>(url: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set('X-Requested-With', 'KalaSetu');
@@ -13,7 +16,7 @@ export async function apiFetch<T>(url: string, init: RequestInit = {}): Promise<
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      return await fetch(url, {
+      return await fetch(`${API_BASE_URL}${url}`, {
         ...init,
         credentials: 'include',
         headers,

@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "kalasetu-0"
-  }
+    "default": "kalasetu-1"
+  },
+  "targets": {},
+  "etags": {}
 }
