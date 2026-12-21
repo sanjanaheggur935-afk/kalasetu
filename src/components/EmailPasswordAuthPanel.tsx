@@ -4,6 +4,7 @@ import type { ArtisanProfile, UserAccount } from '../types.ts';
 import { INDIAN_STATES_UTS } from '../data/indiaData.ts';
 import { apiFetch } from '../lib/api.ts';
 import { signInWithGooglePopup, syncFirebaseUserDocs } from '../lib/firebase.ts';
+import { isBackendUnavailableError, localLogin, localRegister } from '../lib/localAuth.ts';
 import { validatePasswordStrength } from '../utils/craftLogic.ts';
 
 interface EmailPasswordAuthPanelProps {
@@ -50,28 +51,42 @@ export function EmailPasswordAuthPanel({
     }
     setLoading(true);
     try {
-      const res = await apiFetch<{ user: UserAccount; artisanProfile?: ArtisanProfile | null }>('/api/auth/email', {
-        method: 'POST',
-        body: JSON.stringify({
-          mode: tab,
-          role,
-          email,
-          password,
-          name,
-          studioName,
-          location,
-          state,
-          specialization,
-        }),
-      });
-      console.log('LOGIN RESPONSE:', res);
-console.log('LOGIN USER:', res?.user);
-
-if (!res?.user) {
-  throw new Error('Login response did not contain a user. Please check the server response.');
-}
-
-onSuccess(res.user, res.artisanProfile);
+      let res: { user: UserAccount; artisanProfile?: ArtisanProfile | null };
+      try {
+        res = await apiFetch<{ user: UserAccount; artisanProfile?: ArtisanProfile | null }>('/api/auth/email', {
+          method: 'POST',
+          body: JSON.stringify({
+            mode: tab,
+            role,
+            email,
+            password,
+            name,
+            studioName,
+            location,
+            state,
+            specialization,
+          }),
+        });
+      } catch (serverError) {
+        if (!isBackendUnavailableError(serverError)) throw serverError;
+        res =
+          tab === 'register'
+            ? await localRegister({
+                role,
+                email,
+                password,
+                name,
+                studioName,
+                location,
+                state,
+                specialization,
+              })
+            : await localLogin({ role, email, password });
+      }
+      if (!res?.user) {
+        throw new Error('Authentication response did not contain a user.');
+      }
+      onSuccess(res.user, res.artisanProfile);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed.');
     } finally {
